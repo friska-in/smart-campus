@@ -1,173 +1,268 @@
-<!doctype html>
-<html lang="id"><head><meta charset="utf-8">
-<meta name="viewport" content="width=device-width,initial-scale=1">
+<!DOCTYPE html>
+<html lang="id">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Smart Campus Dashboard</title>
+<link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet">
 <style>
-:root{--nav:#0a2f66;--nav2:#0d4aa3;--ac:#1d6fe0;--ac2:#e8f1fd;--bg:#f3f7fd;--tx:#0f2340;--mu:#5c6f8c;--bd:#dbe6f5;--warn:#b26a00;--bad:#c0392b}
-*{box-sizing:border-box}body{margin:0;font:14px/1.45 system-ui,-apple-system,"Segoe UI",sans-serif;background:var(--bg);color:var(--tx)}
-#app{display:flex;min-height:100vh}.hide{display:none!important}
-aside{width:224px;flex:none;background:linear-gradient(180deg,var(--nav),var(--nav2));color:#dbe8ff;display:flex;flex-direction:column;padding:16px 12px;position:sticky;top:0;height:100vh}
-.logo{display:flex;gap:10px;align-items:center;font-weight:700;color:#fff;margin:0 6px 18px}.logo i{width:30px;height:30px;border-radius:8px;background:#fff;color:var(--nav);display:grid;place-items:center;font-style:normal}
-nav{display:flex;flex-direction:column;gap:2px;flex:1}nav a{color:inherit;text-decoration:none;padding:9px 12px;border-radius:8px}nav a:hover{background:rgba(255,255,255,.12)}nav a.on{background:#fff;color:var(--nav);font-weight:600}
-.me{font-size:12px;padding:8px 6px}.me b{display:block;color:#fff}.me a{color:#bcd5ff;cursor:pointer;text-decoration:underline}
-main{flex:1;min-width:0;max-width:1180px;padding:22px}
-.top{display:flex;justify-content:space-between;align-items:flex-start;gap:12px;margin-bottom:16px}h1{margin:0;font-size:22px}.mu{color:var(--mu)}.s{font-size:12px;margin:4px 0 0}
-.pill{font-size:12px;padding:3px 10px;border-radius:99px;background:var(--ac2);color:var(--ac);border:1px solid var(--bd);white-space:nowrap}.pill.warn{background:#fff4dc;color:var(--warn);border-color:#f1dca8}.pill.bad{background:#fde8e6;color:var(--bad);border-color:#f3c3be}
-.card{background:#fff;border:1px solid var(--bd);border-radius:12px;padding:16px;margin-bottom:14px}.ch{display:flex;justify-content:space-between;align-items:center;gap:8px;margin-bottom:10px}
-.g4{display:grid;grid-template-columns:repeat(auto-fit,minmax(235px,1fr));gap:14px}.g4 .card{margin:0}.g2{display:grid;grid-template-columns:1fr 1fr;gap:14px}.g3{display:grid;grid-template-columns:2fr 1fr;gap:14px;margin-top:14px}
-.big{font-size:34px;font-weight:700;line-height:1.1}.big small{font-size:14px;font-weight:500;color:var(--mu)}
-.bar{height:8px;background:var(--ac2);border-radius:9px;margin:10px 0}.bar i{display:block;height:100%;background:var(--ac);border-radius:9px}
-dl{display:grid;grid-template-columns:1fr auto;gap:3px 10px;margin:8px 0 12px}dt{color:var(--mu)}dd{margin:0;font-weight:600}
-button{font:inherit;cursor:pointer}button:disabled{opacity:.45;cursor:not-allowed}
-.seg,.tabs{display:flex;background:var(--ac2);border-radius:9px;padding:3px;gap:3px}.seg{margin-bottom:8px}.seg button,.tabs button{border:0;background:transparent;padding:6px 12px;border-radius:7px;color:var(--ac)}.seg button{flex:1}.seg .on,.tabs .on{background:var(--ac);color:#fff}
-.acts{display:flex;gap:8px;flex-wrap:wrap}.acts button,.btn{flex:1;padding:8px 12px;border-radius:9px;border:1px solid var(--ac);background:#fff;color:var(--ac)}.acts .pri,.btn.pri{background:var(--ac);color:#fff}
-.chart{width:100%;height:auto}.chart text{font-size:10px;fill:var(--mu)}.gl{stroke:var(--bd)}
-.legend{display:flex;gap:14px;flex-wrap:wrap;font-size:12px;color:var(--mu)}.legend i{display:inline-block;width:12px;height:3px;margin-right:5px;vertical-align:middle}
-.form{display:grid;grid-template-columns:repeat(auto-fit,minmax(200px,1fr));gap:12px}label{font-size:12px;color:var(--mu);display:block}
-input,select{width:100%;padding:8px;margin-top:4px;border:1px solid var(--bd);border-radius:8px;font:inherit;color:var(--tx);background:#fff}
-ul.nt{list-style:none;margin:0;padding:0}.nt li{display:flex;gap:10px;padding:9px 0;border-bottom:1px solid var(--bd)}.nt li:last-child{border:0}.nt .ic{width:24px;height:24px;border-radius:7px;display:grid;place-items:center;font-weight:700;flex:none;background:#fff4dc;color:var(--warn)}.nt .bad .ic{background:#fde8e6;color:var(--bad)}.nt .ok .ic{background:var(--ac2);color:var(--ac)}
-table{width:100%;border-collapse:collapse}th,td{text-align:left;padding:8px;border-bottom:1px solid var(--bd)}th{color:var(--mu);font-weight:500}.sc{overflow-x:auto}a.lk{color:var(--ac);font-size:12px}
-.mo{display:none}.bw{display:flex;gap:10px;align-items:end;flex-wrap:wrap;margin-top:10px}
-#login{min-height:100vh;display:grid;place-items:center;background:linear-gradient(160deg,var(--nav),var(--ac))}#login form{width:320px;display:grid;gap:10px;margin:0}#login h1{color:var(--nav)}
-@media(max-width:800px){#app{display:block}aside{position:fixed;bottom:0;left:0;right:0;top:auto;width:auto;height:auto;flex-direction:row;padding:6px;z-index:5}.logo,.me{display:none}nav{flex-direction:row;overflow-x:auto}nav a{white-space:nowrap;font-size:12px;padding:8px 10px}main{padding:14px 14px 80px}.g2,.g3{grid-template-columns:1fr}.mo{display:inline-block;margin-left:6px}}
-</style></head><body>
-<div id="login" class="hide"><form class="card">
-  <h1>Smart Campus</h1><p class="mu s">Masuk untuk memantau dan mengontrol perangkat.</p>
-  <input id="u" placeholder="Username" autocomplete="username" required>
-  <input id="p" type="password" placeholder="Password" autocomplete="current-password" required>
-  <button class="btn pri">Masuk</button><small id="err" style="color:var(--bad)"></small>
-</form></div>
-<div id="app" class="hide">
-  <aside><div class="logo"><i>S</i>Smart Campus</div><nav id="nav"></nav>
-    <div class="me">Masuk sebagai<b id="me"></b><a data-out>Keluar</a></div></aside>
+:root{--navy:#0b2a5b;--blue:#1d4ed8;--blue2:#2f7bff;--sky:#e8f1ff;--sky2:#d6e6ff;--bg:#f3f8ff;--card:#fff;--line:#dbe7fb;--text:#122646;--mute:#62789c;--ok:#16a34a;--bad:#dc2626;--warn:#d97706;
+font-family:"Plus Jakarta Sans",system-ui,-apple-system,"Segoe UI",sans-serif}
+*{box-sizing:border-box;margin:0}
+body{background:var(--bg);color:var(--text);min-height:100vh;font-size:15px}
+button,input{font:inherit}
+button{cursor:pointer}
+:focus-visible{outline:3px solid var(--blue2);outline-offset:2px}
+.hide{display:none!important}
+svg.i{width:1.3em;height:1.3em;fill:none;stroke:currentColor;stroke-width:1.8;stroke-linecap:round;stroke-linejoin:round;flex:none}
+
+/* ---------- Login ---------- */
+#login{min-height:100vh;display:grid;grid-template-columns:1.1fr 1fr}
+.l-art{background:linear-gradient(155deg,#0b2a5b,#1d4ed8 60%,#4f94ff);color:#fff;padding:56px;display:flex;flex-direction:column;justify-content:space-between;position:relative;overflow:hidden}
+.l-art::before,.l-art::after{content:"";position:absolute;border-radius:50%;background:rgba(255,255,255,.07)}
+.l-art::before{width:420px;height:420px;right:-120px;top:-100px}
+.l-art::after{width:300px;height:300px;left:-90px;bottom:-90px}
+.l-art h1{font-size:44px;line-height:1.1;font-weight:800;max-width:11em;position:relative}
+.l-art p{opacity:.85;max-width:26em;margin-top:14px;line-height:1.6;position:relative}
+.chips{display:flex;flex-wrap:wrap;gap:10px;position:relative}
+.chips span{background:rgba(255,255,255,.14);border:1px solid rgba(255,255,255,.25);padding:8px 14px;border-radius:99px;font-size:13px;font-weight:600;display:flex;gap:8px;align-items:center}
+.l-form{display:grid;place-items:center;padding:32px;background:#fff}
+.l-form form{width:100%;max-width:360px}
+.l-form h2{font-size:26px;font-weight:800}
+.l-form .sub{color:var(--mute);margin:6px 0 26px}
+label{display:block;font-weight:600;font-size:13px;margin:0 0 6px;color:var(--navy)}
+input{width:100%;padding:12px 14px;border:1.5px solid var(--line);border-radius:12px;background:var(--bg);color:var(--text);transition:.15s}
+input:focus{outline:none;border-color:var(--blue2);background:#fff;box-shadow:0 0 0 4px rgba(47,123,255,.15)}
+.field{margin-bottom:16px}
+.btn{border:0;border-radius:12px;padding:12px 18px;font-weight:700;background:linear-gradient(135deg,var(--blue),var(--blue2));color:#fff;box-shadow:0 6px 16px rgba(29,78,216,.25);transition:.15s}
+.btn:hover{transform:translateY(-1px)}
+.btn.full{width:100%;margin-top:6px}
+#lerr{color:var(--bad);font-size:13px;min-height:20px;margin-top:10px}
+
+/* ---------- Header ---------- */
+header.top{background:linear-gradient(120deg,#0b2a5b,#1d4ed8 65%,#3b8bff);color:#fff;padding:22px 32px 84px;position:relative;overflow:hidden}
+header.top::after{content:"";position:absolute;width:380px;height:380px;border-radius:50%;background:rgba(255,255,255,.07);right:-80px;top:-160px}
+.bar{display:flex;align-items:center;justify-content:space-between;gap:16px;position:relative;z-index:1;max-width:1200px;margin:0 auto}
+.brand{display:flex;gap:12px;align-items:center}
+.logo{width:42px;height:42px;border-radius:12px;background:#fff;color:var(--blue);display:grid;place-items:center}
+.brand b{font-size:19px;font-weight:800;display:block}
+.brand small{opacity:.8;font-size:12.5px}
+.who{display:flex;gap:12px;align-items:center;font-size:13px}
+.ghost{background:rgba(255,255,255,.15);border:1px solid rgba(255,255,255,.35);color:#fff;border-radius:10px;padding:8px 14px;font-weight:600}
+.ghost:hover{background:rgba(255,255,255,.25)}
+.hello{max-width:1200px;margin:26px auto 0;position:relative;z-index:1}
+.hello h2{font-size:28px;font-weight:800}
+.hello p{opacity:.85;margin-top:4px}
+
+main{max-width:1200px;margin:-56px auto 40px;padding:0 24px;position:relative;z-index:2}
+.stats{display:grid;grid-template-columns:repeat(4,1fr);gap:14px;margin-bottom:22px}
+.stat{background:var(--card);border-radius:16px;padding:16px 18px;display:flex;gap:14px;align-items:center;box-shadow:0 8px 24px rgba(11,42,91,.1)}
+.stat .ic{width:44px;height:44px;border-radius:12px;background:var(--sky);color:var(--blue);display:grid;place-items:center}
+.stat b{font-size:24px;font-weight:800;display:block;line-height:1.1}
+.stat span{color:var(--mute);font-size:12.5px}
+.layout{display:grid;grid-template-columns:1fr 320px;gap:22px;align-items:start}
+.grid{display:grid;grid-template-columns:repeat(2,1fr);gap:20px}
+
+/* ---------- Kartu perangkat ---------- */
+.card{background:var(--card);border:1px solid var(--line);border-radius:20px;padding:20px;box-shadow:0 4px 18px rgba(11,42,91,.06);transition:.2s}
+.card:hover{box-shadow:0 10px 28px rgba(29,78,216,.14);border-color:var(--sky2)}
+.ch{display:flex;align-items:center;gap:12px;margin-bottom:16px}
+.ch .ic{width:44px;height:44px;border-radius:13px;background:linear-gradient(135deg,var(--blue),var(--blue2));color:#fff;display:grid;place-items:center;box-shadow:0 6px 14px rgba(29,78,216,.25)}
+.ch h3{font-size:17px;font-weight:700}
+.ch .meta{font-size:12px;color:var(--mute)}
+.ch .sp{flex:1}
+.badge{font-size:12px;font-weight:700;padding:5px 11px;border-radius:99px;display:flex;align-items:center;gap:6px;background:#eaf8ef;color:var(--ok)}
+.badge::before{content:"";width:7px;height:7px;border-radius:50%;background:currentColor}
+.badge.off{background:#feecec;color:var(--bad)}
+.metrics{display:grid;grid-template-columns:repeat(3,1fr);gap:10px}
+.m{background:var(--sky);border-radius:14px;padding:12px}
+.m span{font-size:12px;color:var(--mute);display:block;margin-bottom:2px}
+.m b{font-size:19px;font-weight:800;color:var(--navy)}
+.m b small{font-size:12px;font-weight:600;color:var(--mute);margin-left:2px}
+.m.bad b{color:var(--bad)}
+.chart{margin:14px 0 4px;background:linear-gradient(#f8fbff,#fff);border:1px solid var(--line);border-radius:14px;padding:8px 10px 4px}
+.chart .t{font-size:12px;color:var(--mute);display:flex;justify-content:space-between}
+.chart svg{width:100%;height:70px;display:block}
+.ctl{display:flex;flex-wrap:wrap;gap:10px;align-items:center;margin-top:14px}
+.ctl .lbl{font-size:13px;font-weight:600;color:var(--navy)}
+.seg{display:inline-flex;background:var(--sky);border-radius:12px;padding:3px}
+.seg button{border:0;background:none;padding:7px 14px;border-radius:9px;font-weight:700;font-size:13px;color:var(--mute);transition:.15s}
+.seg button.on{background:#fff;color:var(--blue);box-shadow:0 2px 8px rgba(11,42,91,.15)}
+details{margin-top:14px;border-top:1px dashed var(--line);padding-top:12px}
+summary{cursor:pointer;font-weight:700;font-size:13.5px;color:var(--blue);list-style:none;display:flex;justify-content:space-between}
+summary::after{content:"+";font-size:18px;line-height:1}
+details[open] summary::after{content:"–"}
+.cfg{display:grid;grid-template-columns:repeat(auto-fit,minmax(110px,1fr));gap:10px;margin-top:12px}
+.cfg label{font-size:12px;color:var(--mute);font-weight:600}
+.cfg input{padding:9px 10px}
+.save{margin-top:12px;padding:9px 16px;font-size:13px}
+
+/* ---------- Notifikasi ---------- */
+.side{position:sticky;top:16px}
+.side h3{font-size:16px;font-weight:800;display:flex;justify-content:space-between;align-items:center;margin-bottom:12px}
+.side h3 em{font-style:normal;background:var(--sky);color:var(--blue);padding:2px 10px;border-radius:99px;font-size:12px}
+.alist{display:flex;flex-direction:column;gap:8px;max-height:560px;overflow:auto}
+.al{border-radius:12px;padding:10px 12px;background:#fffbeb;border-left:4px solid var(--warn);font-size:13px;line-height:1.4}
+.al.bad{background:#fef2f2;border-color:var(--bad)}
+.al small{display:block;color:var(--mute);margin-top:2px}
+.empty{text-align:center;color:var(--mute);padding:24px 8px;font-size:13px}
+.empty .ic{width:46px;height:46px;border-radius:50%;background:#eaf8ef;color:var(--ok);display:grid;place-items:center;margin:0 auto 8px}
+
+@media(max-width:1000px){.layout{grid-template-columns:1fr}.side{position:static}.stats{grid-template-columns:repeat(2,1fr)}}
+@media(max-width:760px){#login{grid-template-columns:1fr}.l-art{padding:32px 26px;min-height:240px;gap:24px}.l-art h1{font-size:30px}.grid{grid-template-columns:1fr}header.top{padding:18px 18px 80px}main{padding:0 14px}.who span{display:none}.metrics{grid-template-columns:repeat(2,1fr)}}
+@media(prefers-reduced-motion:reduce){*{transition:none!important}}
+</style>
+</head>
+<body>
+
+<section id="login">
+  <div class="l-art">
+    <div class="chips"><span>Parking</span><span>Trash Bin</span><span>Irrigation</span><span>Environment</span></div>
+    <div>
+      <h1>Pantau seluruh kampus dari satu layar.</h1>
+      <p>Dashboard IoT Smart Campus: lihat kondisi sensor, kendalikan perangkat, dan terima peringatan secara langsung.</p>
+    </div>
+  </div>
+  <div class="l-form">
+    <form id="lf">
+      <h2>Selamat datang</h2>
+      <p class="sub">Masuk untuk membuka dashboard.</p>
+      <div class="field"><label for="u">Username</label><input id="u" autocomplete="username" required></div>
+      <div class="field"><label for="p">Password</label><input id="p" type="password" autocomplete="current-password" required></div>
+      <button class="btn full">Masuk</button>
+      <div id="lerr" role="alert"></div>
+    </form>
+  </div>
+</section>
+
+<section id="app" class="hide">
+  <header class="top">
+    <div class="bar">
+      <div class="brand">
+        <div class="logo"><svg class="i" viewBox="0 0 24 24"><path d="M3 10l9-6 9 6M5 10v9h14v-9M9 19v-5h6v5"/></svg></div>
+        <div><b>Smart Campus</b><small>Polman Babel · IoT Dashboard</small></div>
+      </div>
+      <div class="who"><span id="clock"></span><button class="ghost" id="out">Keluar</button></div>
+    </div>
+    <div class="hello"><h2>Ringkasan kampus</h2><p>Data diperbarui otomatis setiap 3 detik.</p></div>
+  </header>
   <main>
-    <div class="top"><div><h1 id="t"></h1><p id="sub" class="mu s"></p></div>
-      <div><span class="pill" id="pill"></span><button class="btn mo" data-out>Keluar</button></div></div>
-    <div id="pg"></div>
+    <div class="stats">
+      <div class="stat"><div class="ic"><svg class="i" viewBox="0 0 24 24"><path d="M5 12.5a10 10 0 0 1 14 0M8.5 16a5 5 0 0 1 7 0M12 19.5h.01"/></svg></div><div><b id="s-on">0/4</b><span>Perangkat online</span></div></div>
+      <div class="stat"><div class="ic"><svg class="i" viewBox="0 0 24 24"><rect x="4" y="3" width="16" height="18" rx="3"/><path d="M9.5 16.5V8h3.2a2.7 2.7 0 0 1 0 5.4H9.5"/></svg></div><div><b id="s-park">0</b><span>Kendaraan parkir</span></div></div>
+      <div class="stat"><div class="ic"><svg class="i" viewBox="0 0 24 24"><path d="M14 14.8V5a2 2 0 0 0-4 0v9.8a4 4 0 1 0 4 0z"/></svg></div><div><b id="s-temp">-</b><span>Suhu ruangan</span></div></div>
+      <div class="stat"><div class="ic"><svg class="i" viewBox="0 0 24 24"><path d="M6 8a6 6 0 0 1 12 0c0 7 3 9 3 9H3s3-2 3-9M10.3 21a1.9 1.9 0 0 0 3.4 0"/></svg></div><div><b id="s-al">0</b><span>Peringatan aktif</span></div></div>
+    </div>
+    <div class="layout">
+      <div class="grid" id="grid"></div>
+      <aside class="card side">
+        <h3>Notifikasi <em id="acount">0</em></h3>
+        <div class="alist" id="alist"></div>
+      </aside>
+    </div>
   </main>
-</div>
+</section>
+
 <script>
-const $ = s => document.querySelector(s), IDS = ['parking', 'trash', 'irrigation', 'environment'];
-const DEV = {
-  parking: { label: 'Smart Parking', sub: 'Kuota parkir dan kontrol palang otomatis. Data real-time dari ESP32.', main: 'vehicles', ml: 'Kendaraan', unit: 'mobil', max: d => d.cfg.capacity, warn: d => d.data.vehicles >= d.cfg.capacity,
-    fields: [['gate', 'Palang'], ['stall', 'Anti-stall']], acts: [['gate', 'OPEN', 'Buka palang'], ['gate', 'CLOSED', 'Tutup palang']],
-    cfg: { capacity: 'Kapasitas parkir (mobil)', triggerCm: 'Jarak deteksi kendaraan (cm)', stallSec: 'Batas anti-stall (detik)' } },
-  trash: { label: 'Smart Trash Bin', sub: 'Kapasitas tong sampah, riwayat buka-tutup, dan kontrol tutup jarak jauh.', main: 'fillPct', ml: 'Isi tong', unit: '% terisi', max: () => 100, warn: d => d.data.fillPct >= d.cfg.fullPct,
-    fields: [['emptyCm', 'Ruang kosong (cm)'], ['objectCm', 'Objek depan (cm)'], ['lid', 'Tutup']], acts: [['lid', 'OPEN', 'Buka tutup'], ['lid', 'CLOSED', 'Tutup tong']],
-    cfg: { fullPct: 'Batas penuh (%)', binDepthCm: 'Kedalaman tong (cm)', openCm: 'Jarak buka otomatis (cm)' } },
-  irrigation: { label: 'Smart Irrigation', sub: 'Penyiraman otomatis berdasarkan kelembapan media tanam.', main: 'soil', ml: 'Kelembapan', unit: '% kelembapan', max: () => 100, warn: d => d.data.soil < d.cfg.soilOn,
-    fields: [['tempC', 'Suhu (°C)'], ['flowLpm', 'Debit (L/mnt)'], ['volumeL', 'Volume (L)'], ['pump', 'Pompa']], acts: [['pump', 'ON', 'Nyalakan pompa'], ['pump', 'OFF', 'Matikan pompa']],
-    cfg: { soilOn: 'Siram jika kelembapan di bawah (%)', soilOff: 'Berhenti siram di atas (%)' } },
-  environment: { label: 'Smart Environment', sub: 'Suhu, kelembapan, kehadiran orang, dan kontrol kipas ruangan.', main: 'tempC', ml: 'Suhu', unit: '°C', max: () => 50, warn: d => d.data.tempC >= d.cfg.fanOnC,
-    fields: [['hum', 'Kelembapan (%)'], ['presence', 'Kehadiran'], ['fan', 'Kipas']], acts: [['fan', 'ON', 'Nyalakan kipas'], ['fan', 'OFF', 'Matikan kipas']],
-    cfg: { fanOnC: 'Kipas ON jika suhu ≥ (°C)', fanOffC: 'Kipas OFF jika suhu ≤ (°C)', idleSec: 'Mati jika tanpa gerak (detik)' } }
+const $=s=>document.querySelector(s);
+const IC={
+ parking:'<rect x="4" y="3" width="16" height="18" rx="3"/><path d="M9.5 16.5V8h3.2a2.7 2.7 0 0 1 0 5.4H9.5"/>',
+ trash:'<path d="M3 6h18M8 6V4h8v2M6 6l1 14h10l1-14M10 11v6M14 11v6"/>',
+ irrigation:'<path d="M12 3s6 6.5 6 11a6 6 0 0 1-12 0c0-4.5 6-11 6-11z"/>',
+ environment:'<path d="M14 14.8V5a2 2 0 0 0-4 0v9.8a4 4 0 1 0 4 0z"/>'};
+const OC={OPEN:'Buka',CLOSED:'Tutup',ON:'Hidup',OFF:'Mati',AUTO:'Auto',MANUAL:'Manual'};
+// konfigurasi tampilan tiap subsistem
+const DEV={
+ parking:{chart:['vehicles','Jumlah kendaraan'],
+  m:[['vehicles','Kendaraan',''],['gate','Palang','e'],['stall','Anti-stall','b']],
+  ctl:[['gate',['OPEN','CLOSED'],'Palang']],
+  cfg:[['capacity','Kapasitas','unit'],['triggerCm','Jarak sensor','cm'],['stallSec','Batas stall','dtk']]},
+ trash:{chart:['fillPct','Isi tempat sampah (%)'],
+  m:[['fillPct','Terisi','%'],['emptyCm','Ruang kosong','cm'],['objectCm','Objek','cm'],['lid','Tutup','e']],
+  ctl:[['lid',['OPEN','CLOSED'],'Tutup']],
+  cfg:[['fullPct','Batas penuh','%'],['binDepthCm','Kedalaman','cm'],['openCm','Jarak buka','cm']]},
+ irrigation:{chart:['soil','Kelembapan tanah (%)'],
+  m:[['soil','Kelembapan','%'],['tempC','Suhu','°C'],['flowLpm','Aliran','L/mnt'],['volumeL','Volume','L'],['pump','Pompa','e']],
+  ctl:[['mode',['AUTO','MANUAL'],'Mode'],['pump',['ON','OFF'],'Pompa']],
+  cfg:[['soilOn','Pompa hidup di','%'],['soilOff','Pompa mati di','%']]},
+ environment:{chart:['tempC','Suhu (°C)'],
+  m:[['tempC','Suhu','°C'],['hum','Lembap','%'],['presence','Kehadiran','p'],['fan','Kipas','e']],
+  ctl:[['mode',['AUTO','MANUAL'],'Mode'],['fan',['ON','OFF'],'Kipas']],
+  cfg:[['fanOnC','Kipas hidup','°C'],['fanOffC','Kipas mati','°C'],['idleSec','Batas diam','dtk']]}
 };
-const ROUTES = [['dasbor', 'Dasbor'], ...IDS.map(i => [i, DEV[i].label]), ['riwayat', 'Riwayat Data'], ['notifikasi', 'Notifikasi']];
-const COL = ['#1d6fe0', '#06b6d4', '#4f46e5', '#0a2f66'], RANGES = [['15 menit', 9e5], ['1 jam', 36e5], ['Semua', 1e15]];
-let tok = localStorage.tok, S, route = 'dasbor', RNG = 9e5, H = {}, VIEW = 'grafik', timer;
-const fmt = v => v === true ? 'Ya' : v === false ? 'Tidak' : v;
-const jam = t => new Date(t).toLocaleTimeString('id-ID', { hour: '2-digit', minute: '2-digit' });
-async function api(p, body) {
-  const r = await fetch('/api/' + p, { method: body ? 'POST' : 'GET', headers: { 'Content-Type': 'application/json', Authorization: 'Bearer ' + tok }, body: body && JSON.stringify(body) });
-  if (r.status === 401) { logout(); throw 0; }
-  return r.json();
-}
-function logout() { clearInterval(timer); localStorage.removeItem('tok'); tok = null; $('#app').classList.add('hide'); $('#login').classList.remove('hide'); }
-$('#login form').onsubmit = async e => {
-  e.preventDefault();
-  const r = await fetch('/api/login', { method: 'POST', headers: { 'Content-Type': 'application/json' }, body: JSON.stringify({ username: $('#u').value, password: $('#p').value }) }), j = await r.json();
-  if (!r.ok) return $('#err').textContent = j.error;
-  tok = localStorage.tok = j.token; localStorage.user = $('#u').value; start();
-};
+let token=sessionStorage.getItem('tk'),built=false,timer;
+const api=(url,body)=>fetch(url,{method:body?'POST':'GET',headers:{'Content-Type':'application/json',Authorization:'Bearer '+token},body:body?JSON.stringify(body):undefined})
+ .then(r=>{if(r.status===401){logout(true);throw 0}return r.json()});
 
-// ---------- komponen ----------
-function chart(series, yMax = 100) {
-  const pts = series.flatMap(s => s.pts); if (pts.length < 2) return '<p class="mu">Belum cukup data untuk grafik.</p>';
-  const W = 640, Ht = 220, L = 34, B = 22, T = 8, R = 8, t0 = Math.min(...pts.map(p => p[0])), t1 = Math.max(...pts.map(p => p[0])),
-    X = t => L + (t - t0) / ((t1 - t0) || 1) * (W - L - R), Y = v => T + (1 - v / 100) * (Ht - T - B);
-  let g = ''; [0, 25, 50, 75, 100].forEach(v => g += `<line class="gl" x1="${L}" x2="${W - R}" y1="${Y(v)}" y2="${Y(v)}"/><text x="${L - 5}" y="${Y(v) + 3}" text-anchor="end">${Math.round(v * yMax / 100)}</text>`);
-  [0, .5, 1].forEach(f => g += `<text x="${X(t0 + f * (t1 - t0))}" y="${Ht - 6}" text-anchor="${f ? f == 1 ? 'end' : 'middle' : 'start'}">${jam(t0 + f * (t1 - t0))}</text>`);
-  return `<svg class="chart" viewBox="0 0 ${W} ${Ht}">${g}${series.map(s => `<polyline fill="none" stroke="${s.c}" stroke-width="2" stroke-linejoin="round" points="${s.pts.map(p => X(p[0]).toFixed(1) + ',' + Y(p[1]).toFixed(1)).join(' ')}"/>`).join('')}</svg>` +
-    (series.length > 1 ? `<div class="legend">${series.map(s => `<span><i style="background:${s.c}"></i>${s.n}</span>`).join('')}</div>` : '');
-}
-const series = (ids, since) => ids.map((id, i) => { const D = DEV[id], m = D.max(S.devices[id]); return { n: D.label, c: COL[IDS.indexOf(id) % 4], pts: (H[id] || []).filter(x => x.t >= since).map(x => [x.t, Math.min(100, x[D.main] / m * 100)]) }; });
-const tabs = () => `<div class="tabs">${RANGES.map(([l, v]) => `<button data-rng="${v}" class="${RNG == v ? 'on' : ''}">${l}</button>`).join('')}</div>`;
-function status(id) { const d = S.devices[id]; return !d.online ? ['Offline', 'bad'] : DEV[id].warn(d) ? ['Perlu perhatian', 'warn'] : ['Normal', 'ok']; }
-function ctl(id) {
-  const D = DEV[id], d = S.devices[id], ok = d.mode !== 'AUTO';
-  return (d.mode ? `<div class="seg">${['AUTO', 'MANUAL'].map(m => `<button data-mode="${id}|${m}" class="${d.mode === m ? 'on' : ''}">${m === 'AUTO' ? 'Otomatis' : 'Manual'}</button>`).join('')}</div>` : '') +
-    `<div class="acts">${D.acts.map(([k, v, l], i) => `<button data-cmd="${id}|${k}|${v}" class="${i ? '' : 'pri'}" ${ok ? '' : 'disabled'}>${l}</button>`).join('')}</div>` +
-    (ok ? '' : '<p class="mu s">Tombol aktif saat mode Manual.</p>');
-}
-function card(id, withCtl = true) {
-  const D = DEV[id], d = S.devices[id], v = d.data[D.main], st = status(id);
-  return `<div class="card"><div class="ch"><b>${D.label}</b><span class="pill ${st[1]}">${st[0]}</span></div>
-    <div class="big">${v}<small> ${D.unit}${id === 'parking' ? ' dari ' + d.cfg.capacity : ''}</small></div><div class="bar"><i style="width:${Math.min(100, v / D.max(d) * 100)}%"></i></div>
-    <dl>${D.fields.map(([k, l]) => `<dt>${l}</dt><dd>${fmt(d.data[k])}</dd>`).join('')}</dl>${withCtl ? ctl(id) : ''}</div>`;
-}
-const alertList = n => `<ul class="nt">${S.alerts.slice(0, n).map(a => `<li class="${a.level}"><span class="ic">!</span><div>${a.msg}<div class="mu s">${jam(a.t)}</div></div></li>`).join('') || '<li><span class="ic" style="background:var(--ac2);color:var(--ac)">✓</span>Tidak ada notifikasi.</li>'}</ul>`;
-const rows = (ids, from, to) => ids.flatMap(id => (H[id] || []).filter(x => x.t >= from && x.t <= to).map(x => ({ t: x.t, id, x }))).sort((a, b) => b.t - a.t);
-const detail = (id, x) => [`${DEV[id].ml} ${x[DEV[id].main]}`, ...DEV[id].fields.map(([k, l]) => `${l.replace(/ \(.*\)/, '')} ${fmt(x[k])}`)].join(' · ');
+function show(){ $('#login').classList.toggle('hide',!!token); $('#app').classList.toggle('hide',!token) }
+function logout(silent){ if(!silent&&token)fetch('/api/logout',{method:'POST',headers:{Authorization:'Bearer '+token}}); token=null;sessionStorage.removeItem('tk');clearInterval(timer);built=false;$('#grid').innerHTML='';show() }
+$('#out').onclick=()=>logout();
+$('#lf').onsubmit=async e=>{e.preventDefault();$('#lerr').textContent='';
+ const r=await fetch('/api/login',{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify({username:$('#u').value,password:$('#p').value})});
+ const j=await r.json(); if(!r.ok){$('#lerr').textContent=j.error||'Login gagal';return}
+ token=j.token;sessionStorage.setItem('tk',token);$('#p').value='';start()};
 
-// ---------- halaman ----------
-const PAGE = {
-  dasbor: { skel: '<div id="live"></div>', need: () => IDS, live: () => `<div class="g4">${IDS.map(i => card(i)).join('')}</div>
-    <div class="g3"><div class="card" style="margin:0"><div class="ch"><b>Riwayat Data Sensor (skala % dari batas)</b>${tabs()}</div>${chart(series(IDS, Date.now() - RNG))}</div>
-    <div class="card" style="margin:0"><div class="ch"><b>Notifikasi</b><a class="lk" href="#notifikasi">Lihat semua</a></div>${alertList(4)}</div></div>` },
-  device: { skel: '<div id="live"></div><div id="st"></div>', need: id => [id], live: id => `<div class="g2">${card(id, false)}<div class="card"><div class="ch"><b>Kontrol ${DEV[id].label}</b></div>${ctl(id)}</div></div>
-    <div class="card"><div class="ch"><b>Riwayat ${DEV[id].ml}</b>${tabs()}</div>${chart(series([id], Date.now() - RNG).map(s => (s.c = COL[0], s)), DEV[id].max(S.devices[id]))}</div>`,
-    stat: id => `<div class="card"><div class="ch"><b>Ambang Batas</b><button class="btn pri" style="flex:none" data-save="${id}">Simpan</button></div><div class="form">${Object.entries(DEV[id].cfg).map(([k, l]) => `<label>${l}<input type="number" data-g="${k}" value="${S.devices[id].cfg[k]}"></label>`).join('')}</div></div>` },
-  riwayat: { skel: '<div id="st"></div><div id="live"></div>', need: () => ($('#f-sub').value === 'all' ? IDS : [$('#f-sub').value]),
-    stat: () => `<div class="card"><div class="form"><label>Subsistem<select id="f-sub"><option value="all">Semua</option>${IDS.map(i => `<option value="${i}">${DEV[i].label}</option>`).join('')}</select></label>
-      <label>Dari<input id="f-from" type="date"></label><label>Sampai<input id="f-to" type="date"></label></div>
-      <div class="bw"><div class="tabs"><button data-view="grafik" class="on">Grafik</button><button data-view="tabel">Tabel</button></div><button class="btn" style="flex:none" data-csv>Unduh CSV</button></div></div>`,
-    live: () => {
-      const ids = $('#f-sub').value === 'all' ? IDS : [$('#f-sub').value], [f, t] = rng(), r = rows(ids, f, t);
-      return VIEW === 'grafik' ? `<div class="card">${chart(series(ids, f).map(s => (s.pts = s.pts.filter(p => p[0] <= t), s)), ids.length > 1 ? 100 : DEV[ids[0]].max(S.devices[ids[0]]))}</div>`
-        : `<div class="card sc"><table><tr><th>Waktu</th><th>Subsistem</th><th>Nilai / Aktivitas</th></tr>${r.slice(0, 100).map(o => `<tr><td>${new Date(o.t).toLocaleString('id-ID')}</td><td>${DEV[o.id].label}</td><td>${detail(o.id, o.x)}</td></tr>`).join('') || '<tr><td colspan="3" class="mu">Belum ada data.</td></tr>'}</table></div>`;
-    } },
-  notifikasi: { skel: '<div id="live"></div>', need: () => [], live: () => `<div class="card"><div class="ch"><b>Kondisi tidak normal</b></div>${alertList(50)}</div>
-    <div class="card"><div class="ch"><b>Status koneksi perangkat</b></div><ul class="nt">${IDS.map(i => { const d = S.devices[i]; return `<li class="${d.online ? 'ok' : 'bad'}"><span class="ic">${d.online ? '✓' : '!'}</span><div>${DEV[i].label} - ${d.online ? 'online' : 'offline'}<div class="mu s">${d.lastSeen ? 'Data terakhir ' + new Date(d.lastSeen).toLocaleTimeString('id-ID') : 'Belum pernah mengirim data'}</div></div></li>`; }).join('')}</ul></div>` }
-};
-const rng = () => { const f = $('#f-from').value, t = $('#f-to').value; return [f ? new Date(f).getTime() : 0, t ? new Date(t).getTime() + 864e5 : Infinity]; };
-const P = () => IDS.includes(route) ? PAGE.device : PAGE[route];
-async function tick() {
-  const my = route; S = await api('state'); if (my !== route) return;
-  const need = P().need(my), since = my === 'riwayat' ? rng()[0] : Date.now() - RNG;
-  await Promise.all(need.map(async i => H[i] = await api('history/' + i + '?since=' + since)));
-  if (my !== route) return;
-  const on = IDS.filter(i => S.devices[i].online).length;
-  $('#pill').textContent = `${on}/4 ESP32 online`; $('#pill').className = 'pill ' + (on == 4 ? '' : on ? 'warn' : 'bad');
-  $('#live').innerHTML = P().live(my);
+function build(){
+ $('#grid').innerHTML=Object.entries(DEV).map(([id,c])=>`
+ <article class="card" id="c-${id}">
+  <div class="ch"><div class="ic"><svg class="i" viewBox="0 0 24 24">${IC[id]}</svg></div>
+   <div><h3 data-n></h3><div class="meta" data-seen>Menunggu data</div></div><div class="sp"></div><span class="badge off" data-b>Offline</span></div>
+  <div class="metrics">${c.m.map(m=>`<div class="m" data-m="${m[0]}"><span>${m[1]}</span><b>-</b></div>`).join('')}</div>
+  <div class="chart"><div class="t"><span>${c.chart[1]}</span><span>10 menit terakhir</span></div><svg viewBox="0 0 300 70" preserveAspectRatio="none" data-ch></svg></div>
+  <div class="ctl">${c.ctl.map(k=>`<span class="lbl">${k[2]}</span><div class="seg" data-k="${k[0]}">${k[1].map(v=>`<button data-v="${v}">${OC[v]}</button>`).join('')}</div>`).join('')}</div>
+  <details><summary>Ambang batas</summary>
+   <div class="cfg">${c.cfg.map(f=>`<div><label>${f[1]}${f[2]!=='unit'?' ('+f[2]+')':''}<input type="number" step="any" data-f="${f[0]}"></label></div>`).join('')}</div>
+   <button class="btn save">Simpan</button></details>
+ </article>`).join('');
+ document.querySelectorAll('.seg button').forEach(b=>b.onclick=()=>{
+  const id=b.closest('.card').id.slice(2);
+  api('/api/command',{id,key:b.parentNode.dataset.k,value:b.dataset.v}).then(poll)});
+ document.querySelectorAll('.save').forEach(b=>b.onclick=()=>{
+  const card=b.closest('.card'),cfg={};
+  card.querySelectorAll('[data-f]').forEach(i=>cfg[i.dataset.f]=i.value);
+  api('/api/config',{id:card.id.slice(2),cfg}).then(()=>{b.textContent='Tersimpan';setTimeout(()=>b.textContent='Simpan',1200)})});
+ built=true}
+
+function spark(svg,pts){
+ if(pts.length<2){svg.innerHTML='';return}
+ const t0=pts[0].t,t1=pts[pts.length-1].t||1,vs=pts.map(p=>p.v),lo=Math.min(...vs),hi=Math.max(...vs),rg=(hi-lo)||1;
+ const xy=pts.map(p=>[((p.t-t0)/((t1-t0)||1))*300,62-((p.v-lo)/rg)*52]);
+ const d=xy.map((p,i)=>(i?'L':'M')+p[0].toFixed(1)+' '+p[1].toFixed(1)).join(' ');
+ svg.innerHTML=`<defs><linearGradient id="g" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#2f7bff" stop-opacity=".35"/><stop offset="1" stop-color="#2f7bff" stop-opacity="0"/></linearGradient></defs>
+ <path d="${d} L300 70 L0 70Z" fill="url(#g)"/><path d="${d}" fill="none" stroke="#1d4ed8" stroke-width="2" vector-effect="non-scaling-stroke"/>`}
+
+const ago=t=>{if(!t)return'Belum ada data';const s=Math.round((Date.now()-t)/1000);return s<60?s+' detik lalu':Math.round(s/60)+' menit lalu'};
+async function poll(){
+ const st=await api('/api/state'); if(!built)build();
+ let on=0;
+ for(const [id,d] of Object.entries(st.devices)){
+  const card=$('#c-'+id),c=DEV[id]; if(!card)continue;
+  if(d.online)on++;
+  card.querySelector('[data-n]').textContent=d.name;
+  card.querySelector('[data-seen]').textContent='Update: '+ago(d.lastSeen);
+  const b=card.querySelector('[data-b]');b.textContent=d.online?'Online':'Offline';b.classList.toggle('off',!d.online);
+  c.m.forEach(([k,,u])=>{const el=card.querySelector(`[data-m="${k}"]`),v=d.data[k];let s;
+   if(u==='e')s=OC[v]||v; else if(u==='b')s=v?'Terhalang':'Aman'; else if(u==='p')s=v?'Ada':'Kosong';
+   else s=v+(u?`<small>${u}</small>`:'');
+   el.querySelector('b').innerHTML=s; el.classList.toggle('bad',k==='stall'&&!!v)});
+  c.ctl.forEach(([k])=>{const cur=k==='mode'?d.mode:d.data[k];
+   card.querySelectorAll(`.seg[data-k="${k}"] button`).forEach(x=>x.classList.toggle('on',x.dataset.v===cur))});
+  card.querySelectorAll('[data-f]').forEach(i=>{if(document.activeElement!==i)i.value=d.cfg[i.dataset.f]});
+ }
+ $('#s-on').textContent=on+'/4';
+ $('#s-park').textContent=st.devices.parking.data.vehicles;
+ $('#s-temp').textContent=st.devices.environment.data.tempC+'°C';
+ $('#s-al').textContent=st.alerts.length; $('#acount').textContent=st.alerts.length;
+ $('#alist').innerHTML=st.alerts.length?st.alerts.map(a=>`<div class="al ${a.level==='bad'?'bad':''}">${a.msg}<small>${new Date(a.t).toLocaleTimeString('id-ID')}</small></div>`).join('')
+  :'<div class="empty"><div class="ic"><svg class="i" viewBox="0 0 24 24"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg></div>Semua normal. Belum ada peringatan.</div>';
+ const since=Date.now()-600000;
+ for(const id of Object.keys(DEV)){const h=await api(`/api/history/${id}?since=${since}`);
+  spark($(`#c-${id} [data-ch]`),h.map(x=>({t:x.t,v:+x[DEV[id].chart[0]]})))}
 }
-async function go() {
-  route = (location.hash.slice(1) || 'dasbor'); if (!ROUTES.some(r => r[0] === route)) route = 'dasbor';
-  const t = ROUTES.find(r => r[0] === route)[1];
-  $('#t').textContent = route === 'dasbor' ? 'Dasbor Smart Campus Terpadu' : t;
-  $('#sub').textContent = route === 'dasbor' ? 'Pantau dan kendalikan empat subsistem dalam satu layar.' : DEV[route]?.sub || { riwayat: 'Data sensor perangkat dalam bentuk grafik atau tabel.', notifikasi: 'Kondisi tidak normal dan status perangkat.' }[route];
-  $('#nav').innerHTML = ROUTES.map(([k, l]) => `<a href="#${k}" class="${k === route ? 'on' : ''}">${l}</a>`).join('');
-  $('#pg').innerHTML = P().skel; S = S || await api('state');
-  if (P().stat) $('#st').innerHTML = P().stat(route);
-  tick();
-}
-document.addEventListener('click', async e => {
-  const b = e.target.closest('[data-cmd],[data-mode],[data-rng],[data-save],[data-view],[data-csv],[data-out]'); if (!b) return;
-  const d = b.dataset;
-  if (d.out !== undefined) { api('logout', {}).catch(() => {}); return logout(); }
-  if (d.cmd) { const [id, key, value] = d.cmd.split('|'); await api('command', { id, key, value }); }
-  if (d.mode) { const [id, value] = d.mode.split('|'); await api('command', { id, key: 'mode', value }); }
-  if (d.rng) RNG = +d.rng;
-  if (d.view) { VIEW = d.view; b.parentNode.querySelectorAll('button').forEach(x => x.classList.toggle('on', x === b)); }
-  if (d.save) { const cfg = {}; document.querySelectorAll('[data-g]').forEach(i => cfg[i.dataset.g] = i.value); await api('config', { id: d.save, cfg }); b.textContent = 'Tersimpan ✓'; setTimeout(() => b.textContent = 'Simpan', 1500); }
-  if (d.csv !== undefined) {
-    const ids = $('#f-sub').value === 'all' ? IDS : [$('#f-sub').value], [f, t] = rng();
-    const csv = 'Waktu,Subsistem,Data\n' + rows(ids, f, t).map(o => [new Date(o.t).toLocaleString('id-ID'), DEV[o.id].label, Object.entries(o.x).filter(([k]) => k !== 't').map(([k, v]) => k + '=' + v).join('; ')].map(c => `"${c}"`).join(',')).join('\n');
-    const a = document.createElement('a'); a.href = URL.createObjectURL(new Blob([csv], { type: 'text/csv' })); a.download = 'riwayat-smart-campus.csv'; a.click();
-  }
-  tick();
-});
-document.addEventListener('change', e => { if (e.target.closest('#st') && route === 'riwayat') tick(); });
-window.onhashchange = () => tok && go();
-function start() { $('#login').classList.add('hide'); $('#app').classList.remove('hide'); $('#me').textContent = localStorage.user || 'admin'; go(); clearInterval(timer); timer = setInterval(() => tick().catch(() => {}), 3000); }
-tok ? start() : $('#login').classList.remove('hide');
-</script></body></html>
+function start(){show();poll().catch(()=>{});timer=setInterval(()=>poll().catch(()=>{}),3000)}
+setInterval(()=>{$('#clock').textContent=new Date().toLocaleString('id-ID',{weekday:'long',day:'numeric',month:'long',hour:'2-digit',minute:'2-digit'})},1000);
+show(); if(token)start();
+</script>
+</body>
+</html>
+
