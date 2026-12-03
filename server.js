@@ -53,7 +53,7 @@ function push(d, body) {
   for (const k in d.data) if (['number', 'string', 'boolean'].includes(typeof body[k])) d.data[k] = body[k];
   d.lastSeen = Date.now();
   d.history.push({ t: d.lastSeen, ...d.data });
-  if (d.history.length > 500) d.history.shift();
+  if (d.history.length > 5000) d.history.shift();
 }
 // ESP32: POST JSON ke /api/ingest/<id> dengan header x-device-key. Balasan berisi perintah, mode & ambang batas terbaru.
 app.post('/api/ingest/:id', (req, res) => {
@@ -79,9 +79,9 @@ app.post('/api/config', auth, (req, res) => {
 app.get('/api/state', auth, (req, res) => {
   const devices = {};
   for (const [id, d] of Object.entries(D)) devices[id] = { name: d.name, mode: d.mode, online: online(d), lastSeen: d.lastSeen, data: d.data, cfg: d.cfg };
-  res.json({ devices, alerts: alerts.slice(0, 15) });
+  res.json({ devices, alerts: alerts.slice(0, 50) });
 });
-app.get('/api/history/:id', auth, (req, res) => res.json(D[req.params.id] ? D[req.params.id].history.slice(-60) : []));
+app.get('/api/history/:id', auth, (req, res) => res.json(D[req.params.id] ? D[req.params.id].history.filter(x => x.t >= (+req.query.since || 0)) : []));
 
 // ---------- Simulator (demo tanpa perangkat; matikan dengan SIMULATE=0) ----------
 const r = (a, b) => a + Math.random() * (b - a), clamp = (v, a, b) => Math.max(a, Math.min(b, v)), rd = (v, n = 1) => +v.toFixed(n);
