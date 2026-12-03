@@ -201,7 +201,7 @@ const DEV={
   m:[['hum','Kelembapan','%'],['presence','Kehadiran','p'],['fan','Kipas','e']],
   ctl:[['mode',['AUTO','MANUAL'],'Mode'],['fan',['ON','OFF'],'Kipas']],
   cfg:[['fanOnC','Kipas hidup (°C)'],['fanOffC','Kipas mati (°C)'],['idleSec','Batas ruang kosong (detik)']]}};
-const MENU=[['dashboard','dashboard','dashboard','Ringkasan kondisi seluruh subsistem kampus.'],['parking','Smart Parking','parking'],['trash','Smart Trash Bin','trash'],['irrigation','Smart Irrigation','irrigation'],['environment','Smart Environment','environment'],'-',
+const MENU=[['dashboard','Dashboard','dashboard','Ringkasan kondisi seluruh subsistem kampus.'],['parking','Smart Parking','parking'],['trash','Smart Trash Bin','trash'],['irrigation','Smart Irrigation','irrigation'],['environment','Smart Environment','environment'],'-',
  ['riwayat','Riwayat Data','riwayat','Data sensor perangkat dalam bentuk grafik atau tabel.'],['notif','Notifikasi','notif','Peringatan kondisi tidak normal.'],['set','Pengaturan','set','Status perangkat dan akun.']];
 let seen=+(localStorage.getItem('nseen')||0),viewSeen=seen;
 let token=sessionStorage.getItem('tk'),user=sessionStorage.getItem('un')||'admin',page='dashboard',S=null,built=false,timer,ranges={},H=[];
