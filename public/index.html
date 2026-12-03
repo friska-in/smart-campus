@@ -17,19 +17,22 @@ button{cursor:pointer}
 svg.i{width:1.25em;height:1.25em;fill:none;stroke:currentColor;stroke-width:1.8;stroke-linecap:round;stroke-linejoin:round;flex:none}
 
 /* Login */
-#login{min-height:100vh;display:grid;grid-template-columns:1.1fr 1fr}
-.l-art{background:linear-gradient(155deg,#0b2a5b,#1d4ed8 60%,#4f94ff);color:#fff;padding:56px;display:flex;flex-direction:column;justify-content:space-between;position:relative;overflow:hidden}
-.l-art::before,.l-art::after{content:"";position:absolute;border-radius:50%;background:rgba(255,255,255,.07)}
-.l-art::before{width:420px;height:420px;right:-120px;top:-100px}
-.l-art::after{width:300px;height:300px;left:-90px;bottom:-90px}
-.l-art h1{font-size:42px;line-height:1.12;font-weight:800;max-width:11em;position:relative}
-.l-art p{opacity:.85;max-width:26em;margin-top:14px;line-height:1.6;position:relative}
-.chips{display:flex;flex-wrap:wrap;gap:10px;position:relative}
-.chips span{background:rgba(255,255,255,.14);border:1px solid rgba(255,255,255,.25);padding:8px 14px;border-radius:99px;font-size:13px;font-weight:600}
-.l-form{display:grid;place-items:center;padding:32px;background:#fff}
-.l-form form{width:100%;max-width:360px}
-.l-form h2{font-size:26px;font-weight:800}
-.l-form .sub{color:var(--mute);margin:6px 0 26px}
+#login{min-height:100vh;display:grid;place-items:center;padding:24px;background:radial-gradient(circle at 12% 8%,#dbe9ff,transparent 45%),radial-gradient(circle at 92% 92%,#cfe0ff,transparent 40%),#eef4ff}
+.l-box{width:min(1000px,100%);min-height:560px;border-radius:32px;overflow:hidden;position:relative;display:grid;grid-template-columns:1.05fr 1fr;background:linear-gradient(135deg,#f3f8ff,#d6e6ff);box-shadow:0 30px 70px rgba(11,42,91,.22)}
+.l-box::before{content:"";position:absolute;width:540px;height:540px;border-radius:50%;background:radial-gradient(circle,#9ec3ff,rgba(158,195,255,0) 70%);left:-170px;top:-150px}
+.l-art{position:relative;display:grid;place-items:center;padding:20px}
+.l-art svg{width:100%;max-width:440px;height:auto;position:relative}
+.l-form{position:relative;display:grid;place-items:center;padding:24px}
+.l-card{width:100%;max-width:380px;background:rgba(255,255,255,.84);backdrop-filter:blur(10px);border:1px solid #fff;border-radius:26px;padding:34px 30px;box-shadow:0 10px 40px rgba(29,78,216,.12);text-align:center}
+.l-card .logo{width:52px;height:52px;margin:0 auto 12px;background:linear-gradient(135deg,var(--blue),var(--blue2));color:#fff;border-radius:16px;box-shadow:0 8px 20px rgba(29,78,216,.3)}
+.l-card .logo svg.i{width:26px;height:26px}
+.l-card h2{font-size:25px;font-weight:800;color:var(--navy)}
+.l-card .sub{color:var(--mute);margin:4px 0 24px;font-size:13.5px}
+.in{position:relative;margin-bottom:14px;text-align:left}
+.in>svg.i{position:absolute;left:14px;top:50%;transform:translateY(-50%);color:var(--mute);pointer-events:none}
+.in input{padding:13px 44px 13px 42px;background:rgba(255,255,255,.9);border-radius:14px}
+.l-card .btn.full{display:flex;align-items:center;justify-content:center;gap:8px;margin-top:8px}
+.l-card .foot{margin-top:18px;font-size:12px;color:var(--mute)}
 label{display:block;font-weight:600;font-size:12.5px;margin:0 0 6px;color:var(--navy)}
 input,select{width:100%;padding:11px 13px;border:1.5px solid var(--line);border-radius:11px;background:var(--bg);transition:.15s}
 input:focus,select:focus{outline:none;border-color:var(--blue2);background:#fff;box-shadow:0 0 0 4px rgba(47,123,255,.15)}
@@ -125,7 +128,6 @@ td{padding:9px 10px;border-bottom:1px solid #edf3fd}
 .al.read,.al.bad.read{background:#f4f7fc;border-color:#c9d6ec;color:var(--mute)}
 .al.new{box-shadow:0 3px 12px rgba(29,78,216,.12);font-weight:600}
 .al .nw{display:inline-block;background:var(--blue);color:#fff;font-size:10.5px;font-weight:700;padding:1px 8px;border-radius:99px;margin-right:8px;vertical-align:1px}
-.pw{position:relative}.pw input{padding-right:46px}
 .eye{position:absolute;right:6px;top:50%;transform:translateY(-50%);border:0;background:none;color:var(--mute);padding:7px;border-radius:8px;display:grid;place-items:center}
 .eye:hover{color:var(--blue);background:var(--sky)}
 .empty{text-align:center;color:var(--mute);padding:28px 8px}
@@ -133,24 +135,44 @@ td{padding:9px 10px;border-bottom:1px solid #edf3fd}
 
 @media(max-width:1000px){.stats{grid-template-columns:repeat(2,1fr)}.filters{grid-template-columns:1fr 1fr}}
 @media(max-width:860px){#sb{transform:translateX(-100%)}#sb.open{transform:none}.wrap{margin-left:0;padding:18px 16px 36px}#burger{display:block}.g2,.sum{grid-template-columns:1fr}}
-@media(max-width:760px){#login{grid-template-columns:1fr}.l-art{padding:30px 24px;min-height:230px;gap:22px}.l-art h1{font-size:28px}}
+@media(max-width:760px){#login{padding:14px}.l-box{grid-template-columns:1fr;min-height:0}.l-art{padding:18px 18px 0}.l-art svg{max-width:250px}.l-form{padding:14px}.l-card{padding:26px 22px}}
 @media(prefers-reduced-motion:reduce){*{transition:none!important}}
 </style>
 </head>
 <body>
 
 <section id="login">
-  <div class="l-art">
-    <div class="chips"><span>Parking</span><span>Trash Bin</span><span>Irrigation</span><span>Environment</span></div>
-    <div><h1>Pantau seluruh kampus dari satu layar.</h1><p>Dashboard IoT Smart Campus: lihat kondisi sensor, kendalikan perangkat, dan terima peringatan secara langsung.</p></div>
-  </div>
-  <div class="l-form">
-    <form id="lf">
-      <h2>Selamat datang</h2><p class="sub">Masuk untuk membuka dashboard.</p>
-      <div class="field"><label for="u">Username</label><input id="u" autocomplete="username" required></div>
-      <div class="field"><label for="p">Password</label><div class="pw"><input id="p" type="password" autocomplete="current-password" required><button type="button" class="eye" id="eye" aria-label="Tampilkan password"><svg class="i" viewBox="0 0 24 24"><path d="M2 12s3.6-7 10-7 10 7 10 7-3.6 7-10 7S2 12 2 12z"/><circle cx="12" cy="12" r="3"/></svg></button></div></div>
-      <button class="btn full">Masuk</button><div id="lerr" role="alert"></div>
-    </form>
+  <div class="l-box">
+    <div class="l-art"><svg viewBox="0 0 460 520" aria-hidden="true">
+<defs><linearGradient id="lg1" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#5a9bff"/><stop offset="1" stop-color="#1d4ed8"/></linearGradient>
+<filter id="sh" x="-30%" y="-30%" width="160%" height="170%"><feDropShadow dx="0" dy="6" stdDeviation="6" flood-color="#0b2a5b" flood-opacity=".22"/></filter></defs>
+<path d="M18 95Q110 15 235 40" fill="none" stroke="#b9d3ff" stroke-width="20" stroke-linecap="round" opacity=".7"/>
+<path d="M445 455Q335 525 215 495" fill="none" stroke="#b9d3ff" stroke-width="20" stroke-linecap="round" opacity=".7"/>
+<circle cx="230" cy="255" r="178" fill="url(#lg1)"/>
+<circle cx="230" cy="255" r="205" fill="none" stroke="#fff" stroke-opacity=".7" stroke-width="2" stroke-dasharray="2 10" stroke-linecap="round"/>
+<g stroke="#fff" stroke-opacity=".6" stroke-width="2" stroke-dasharray="5 7" fill="none"><path d="M71 141L200 270M391 141L260 270M61 361L190 310M401 361L270 310"/></g>
+<ellipse cx="230" cy="376" rx="125" ry="10" fill="#0b2a5b" opacity=".25"/>
+<rect x="140" y="368" width="180" height="9" rx="3" fill="#cfe0ff"/>
+<rect x="150" y="252" width="160" height="118" rx="6" fill="#fff"/>
+<polygon points="138,252 230,192 322,252" fill="#dbe9ff"/>
+<circle cx="230" cy="228" r="12" fill="#1d4ed8"/>
+<rect x="163" y="264" width="11" height="100" rx="3" fill="#cfe0ff"/><rect x="186" y="264" width="11" height="100" rx="3" fill="#cfe0ff"/>
+<rect x="263" y="264" width="11" height="100" rx="3" fill="#cfe0ff"/><rect x="286" y="264" width="11" height="100" rx="3" fill="#cfe0ff"/>
+<path d="M215 368V330a15 15 0 0 1 30 0v38z" fill="#1d4ed8"/>
+<g fill="none" stroke="#fff" stroke-width="5" stroke-linecap="round"><path d="M206 168Q230 146 254 168"/><path d="M192 154Q230 118 268 154"/></g>
+<circle cx="230" cy="178" r="4.5" fill="#fff"/>
+<g transform="translate(40 110)"><rect width="62" height="62" rx="18" fill="#fff" filter="url(#sh)"/><g transform="translate(13 13) scale(1.5)" fill="none" stroke="#1d4ed8" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><rect x="4" y="3" width="16" height="18" rx="3"/><path d="M9.5 16.5V8h3.2a2.7 2.7 0 0 1 0 5.4H9.5"/></g></g><g transform="translate(358 110)"><rect width="62" height="62" rx="18" fill="#fff" filter="url(#sh)"/><g transform="translate(13 13) scale(1.5)" fill="none" stroke="#1d4ed8" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M3 6h18M8 6V4h8v2M6 6l1 14h10l1-14M10 11v6M14 11v6"/></g></g><g transform="translate(30 330)"><rect width="62" height="62" rx="18" fill="#fff" filter="url(#sh)"/><g transform="translate(13 13) scale(1.5)" fill="none" stroke="#1d4ed8" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3s6 6.5 6 11a6 6 0 0 1-12 0c0-4.5 6-11 6-11z"/></g></g><g transform="translate(370 330)"><rect width="62" height="62" rx="18" fill="#fff" filter="url(#sh)"/><g transform="translate(13 13) scale(1.5)" fill="none" stroke="#1d4ed8" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M14 14.8V5a2 2 0 0 0-4 0v9.8a4 4 0 1 0 4 0z"/></g></g>
+</svg></div>
+    <div class="l-form">
+      <form id="lf" class="l-card">
+        <div class="logo"><svg class="i" viewBox="0 0 24 24"><path d="M3 10l9-6 9 6M5 10v9h14v-9M9 19v-5h6v5"/></svg></div>
+        <h2>Selamat Datang</h2><p class="sub">Masuk untuk memantau Smart Campus.</p>
+        <div class="in"><svg class="i" viewBox="0 0 24 24"><circle cx="12" cy="8" r="4"/><path d="M4 21a8 8 0 0 1 16 0"/></svg><input id="u" placeholder="Username" aria-label="Username" autocomplete="username" required></div>
+        <div class="in"><svg class="i" viewBox="0 0 24 24"><rect x="5" y="11" width="14" height="10" rx="2.5"/><path d="M8 11V8a4 4 0 0 1 8 0v3"/></svg><input id="p" type="password" placeholder="Password" aria-label="Password" autocomplete="current-password" required><button type="button" class="eye" id="eye" aria-label="Tampilkan password"><svg class="i" viewBox="0 0 24 24"><path d="M2 12s3.6-7 10-7 10 7 10 7-3.6 7-10 7S2 12 2 12z"/><circle cx="12" cy="12" r="3"/></svg></button></div>
+        <button class="btn full">Masuk <svg class="i" viewBox="0 0 24 24"><path d="M5 12h14M13 6l6 6-6 6"/></svg></button><div id="lerr" role="alert"></div>
+        <div class="foot">Smart Campus · Polman Babel</div>
+      </form>
+    </div>
   </div>
 </section>
 
@@ -176,7 +198,7 @@ const $=s=>document.querySelector(s),$$=s=>[...document.querySelectorAll(s)];
 const IC={
  eye:'<path d="M2 12s3.6-7 10-7 10 7 10 7-3.6 7-10 7S2 12 2 12z"/><circle cx="12" cy="12" r="3"/>',
  eyeoff:'<path d="M3 3l18 18M10.6 5.1A10 10 0 0 1 12 5c6.4 0 10 7 10 7a17 17 0 0 1-3.2 4M6.6 6.6A17 17 0 0 0 2 12s3.6 7 10 7c1.9 0 3.6-.5 5-1.3M9.9 9.9a3 3 0 0 0 4.2 4.2"/>',
- dashboard:'<rect x="3" y="3" width="7" height="9" rx="1.5"/><rect x="14" y="3" width="7" height="5" rx="1.5"/><rect x="14" y="12" width="7" height="9" rx="1.5"/><rect x="3" y="16" width="7" height="5" rx="1.5"/>',
+ dasbor:'<rect x="3" y="3" width="7" height="9" rx="1.5"/><rect x="14" y="3" width="7" height="5" rx="1.5"/><rect x="14" y="12" width="7" height="9" rx="1.5"/><rect x="3" y="16" width="7" height="5" rx="1.5"/>',
  parking:'<rect x="4" y="3" width="16" height="18" rx="3"/><path d="M9.5 16.5V8h3.2a2.7 2.7 0 0 1 0 5.4H9.5"/>',
  trash:'<path d="M3 6h18M8 6V4h8v2M6 6l1 14h10l1-14M10 11v6M14 11v6"/>',
  irrigation:'<path d="M12 3s6 6.5 6 11a6 6 0 0 1-12 0c0-4.5 6-11 6-11z"/>',
@@ -201,10 +223,10 @@ const DEV={
   m:[['hum','Kelembapan','%'],['presence','Kehadiran','p'],['fan','Kipas','e']],
   ctl:[['mode',['AUTO','MANUAL'],'Mode'],['fan',['ON','OFF'],'Kipas']],
   cfg:[['fanOnC','Kipas hidup (°C)'],['fanOffC','Kipas mati (°C)'],['idleSec','Batas ruang kosong (detik)']]}};
-const MENU=[['dashboard','Dashboard','dashboard','Ringkasan kondisi seluruh subsistem kampus.'],['parking','Smart Parking','parking'],['trash','Smart Trash Bin','trash'],['irrigation','Smart Irrigation','irrigation'],['environment','Smart Environment','environment'],'-',
+const MENU=[['dasbor','Dasbor','dasbor','Ringkasan kondisi seluruh subsistem kampus.'],['parking','Smart Parking','parking'],['trash','Smart Trash Bin','trash'],['irrigation','Smart Irrigation','irrigation'],['environment','Smart Environment','environment'],'-',
  ['riwayat','Riwayat Data','riwayat','Data sensor perangkat dalam bentuk grafik atau tabel.'],['notif','Notifikasi','notif','Peringatan kondisi tidak normal.'],['set','Pengaturan','set','Status perangkat dan akun.']];
 let seen=+(localStorage.getItem('nseen')||0),viewSeen=seen;
-let token=sessionStorage.getItem('tk'),user=sessionStorage.getItem('un')||'admin',page='dashboard',S=null,built=false,timer,ranges={},H=[];
+let token=sessionStorage.getItem('tk'),user=sessionStorage.getItem('un')||'admin',page='dasbor',S=null,built=false,timer,ranges={},H=[];
 
 const api=(url,body)=>fetch(url,{method:body?'POST':'GET',headers:{'Content-Type':'application/json',Authorization:'Bearer '+token},body:body?JSON.stringify(body):undefined}).then(r=>{if(r.status===401){logout(true);throw 0}return r.json()});
 const ago=t=>{if(!t)return'belum ada data';const s=Math.round((Date.now()-t)/1000);return s<60?s+' detik lalu':Math.round(s/60)+' menit lalu'};
@@ -224,7 +246,7 @@ function build(){
  $('#who').textContent=user;
  $('#nav').innerHTML=MENU.map(m=>m==='-'?'<hr>':`<a href="#${m[0]}" data-p="${m[0]}">${svg(m[2]||m[0])}${m[1]}${m[0]==='notif'?'<span class="cnt hide" id="ncnt">0</span>':''}</a>`).join('');
  const pg=[];
- pg.push(`<div id="pg-dashboard" data-pg>
+ pg.push(`<div id="pg-dasbor" data-pg>
   <div class="stats">
    <div class="stat"><div class="ic">${svg('set').replace(/<path.*<\/svg>/,'<path d="M5 12.5a10 10 0 0 1 14 0M8.5 16a5 5 0 0 1 7 0M12 19.5h.01"/></svg>')}</div><div><b id="s-on">0/4</b><span>Perangkat online</span></div></div>
    <div class="stat"><div class="ic">${svg('parking')}</div><div><b id="s-park">0</b><span>Kendaraan parkir</span></div></div>
@@ -297,7 +319,7 @@ function csv(){if(!H.length)return;const cols=Object.keys(H[0]).filter(c=>c!=='t
  const a=document.createElement('a');a.href=URL.createObjectURL(new Blob([rows.join('\n')],{type:'text/csv'}));a.download=$('#h-dev').value+'-riwayat.csv';a.click()}
 
 function alerts(list,ref){return list.length?list.map(a=>`<div class="al ${a.level==='bad'?'bad':''} ${a.t>ref?'new':'read'}">${a.t>ref?'<span class="nw">Baru</span>':''}${a.msg}<small>${new Date(a.t).toLocaleString('id-ID')}</small></div>`).join('')
- :'<div class="empty"><div class="ic">'+svg('dashboard').replace(/<(rect).*<\/svg>/,'<path d="M5 12.5l4.5 4.5L19 7.5"/></svg>')+'</div>Semua normal. Belum ada peringatan.</div>'}
+ :'<div class="empty"><div class="ic">'+svg('dasbor').replace(/<(rect).*<\/svg>/,'<path d="M5 12.5l4.5 4.5L19 7.5"/></svg>')+'</div>Semua normal. Belum ada peringatan.</div>'}
 async function poll(){
  S=await api('/api/state');if(!built)build();route();
  let on=0;
@@ -322,7 +344,7 @@ async function poll(){
  if(DEV[page])loadChart(page);
 }
 function route(){
- const h=location.hash.slice(1);const p=MENU.find(m=>m[0]===h)?h:'dashboard';const changed=p!==page||!$('#pg-'+p)||$('#pg-'+p).classList.contains('hide');page=p;
+ const h=location.hash.slice(1);const p=MENU.find(m=>m[0]===h)?h:'dasbor';const changed=p!==page||!$('#pg-'+p)||$('#pg-'+p).classList.contains('hide');page=p;
  const m=MENU.find(x=>x[0]===p);
  $('#ttl').textContent=m[1];$('#dsc').textContent=DEV[p]?DEV[p].desc:m[3];
  $$('[data-pg]').forEach(e=>e.classList.toggle('hide',e.id!=='pg-'+p));
