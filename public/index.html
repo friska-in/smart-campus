@@ -1,0 +1,99 @@
+<!doctype html>
+<html lang="id"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Smart Campus Dashboard</title>
+<style>
+:root{--bg:#f4f6f8;--card:#fff;--tx:#1b2430;--mu:#667085;--ac:#0b6e4f;--bad:#c0392b;--warn:#b7791f;--bd:#e2e6ea}
+@media(prefers-color-scheme:dark){:root{--bg:#111820;--card:#1a232e;--tx:#e8edf2;--mu:#98a2b3;--ac:#3ecf8e;--bad:#ff6b5e;--warn:#f0b34a;--bd:#2a3644}}
+*{box-sizing:border-box}body{margin:0;font:15px system-ui,sans-serif;background:var(--bg);color:var(--tx)}
+header{display:flex;justify-content:space-between;align-items:center;padding:12px 20px;background:var(--card);border-bottom:1px solid var(--bd)}
+h1{font-size:18px;margin:0}h2{font-size:16px;margin:0 0 8px;display:flex;justify-content:space-between}
+main{max-width:1100px;margin:auto;padding:16px;display:grid;gap:14px;grid-template-columns:repeat(auto-fit,minmax(300px,1fr))}
+.card{background:var(--card);border:1px solid var(--bd);border-radius:12px;padding:14px}
+#login{max-width:320px;margin:15vh auto;display:grid;gap:10px}
+input{padding:8px;border:1px solid var(--bd);border-radius:8px;background:var(--bg);color:var(--tx);width:100%}
+button{padding:7px 12px;border:1px solid var(--ac);border-radius:8px;background:transparent;color:var(--ac);cursor:pointer;font:inherit}
+button:hover{background:var(--ac);color:var(--card)}
+dl{display:grid;grid-template-columns:1fr auto;gap:4px 10px;margin:0 0 8px}dt{color:var(--mu)}dd{margin:0;font-weight:600}
+svg{width:100%;height:40px;margin:4px 0 8px}.row{display:flex;gap:6px;flex-wrap:wrap}
+.b{font-size:12px;padding:2px 8px;border-radius:99px;border:1px solid}.on{color:var(--ac)}.off{color:var(--bad)}
+details{margin-top:10px}label{display:block;margin:6px 0;color:var(--mu);font-size:13px}
+#alerts{grid-column:1/-1}#alerts li{margin:2px 0}.bad{color:var(--bad)}.warn{color:var(--warn)}
+.hide{display:none!important}
+</style></head><body>
+<form id="login" class="card">
+  <h1>Smart Campus</h1>
+  <input id="u" placeholder="Username" autocomplete="username" required>
+  <input id="p" type="password" placeholder="Password" autocomplete="current-password" required>
+  <button>Masuk</button><small id="err" class="bad"></small>
+</form>
+<div id="app" class="hide">
+  <header><h1>Smart Campus Dashboard</h1><button id="out">Keluar</button></header>
+  <main id="grid"></main>
+</div>
+<script>
+const $ = s => document.querySelector(s);
+const UI = {
+  parking:{f:[['vehicles','Kendaraan'],['gate','Palang'],['stall','Anti-stall']],m:'vehicles',c:[['gate','OPEN','Buka palang'],['gate','CLOSED','Tutup palang']],g:{capacity:'Kapasitas (mobil)',triggerCm:'Jarak deteksi (cm)',stallSec:'Anti-stall (detik)'}},
+  trash:{f:[['fillPct','Isi tong (%)'],['emptyCm','Ruang kosong (cm)'],['objectCm','Jarak objek depan (cm)'],['lid','Tutup']],m:'fillPct',c:[['lid','OPEN','Buka tutup'],['lid','CLOSED','Tutup']],g:{fullPct:'Batas penuh (%)',binDepthCm:'Kedalaman tong (cm)',openCm:'Jarak buka (cm)'}},
+  irrigation:{f:[['soil','Kelembapan tanah (%)'],['tempC','Suhu (°C)'],['flowLpm','Debit (L/mnt)'],['volumeL','Volume (L)'],['pump','Pompa']],m:'soil',c:[['pump','ON','Pompa ON'],['pump','OFF','Pompa OFF']],mode:1,g:{soilOn:'Pompa ON bila di bawah (%)',soilOff:'Pompa OFF bila mencapai (%)'}},
+  environment:{f:[['tempC','Suhu (°C)'],['hum','Kelembapan (%)'],['presence','Kehadiran'],['fan','Kipas']],m:'tempC',c:[['fan','ON','Kipas ON'],['fan','OFF','Kipas OFF']],mode:1,g:{fanOnC:'Kipas ON bila ≥ (°C)',fanOffC:'Kipas OFF bila ≤ (°C)',idleSec:'Tanpa gerak (detik)'}}
+};
+let tok = localStorage.tok, timer;
+async function api(p, body) {
+  const r = await fetch('/api/' + p, { method: body ? 'POST' : 'GET', headers: { 'Content-Type': 'application/json', Authorization: 'Bearer ' + tok }, body: body && JSON.stringify(body) });
+  if (r.status === 401) { logout(); throw 0; }
+  return r.json();
+}
+function logout() { clearInterval(timer); delete localStorage.tok; tok = null; $('#app').classList.add('hide'); $('#login').classList.remove('hide'); }
+$('#out').onclick = () => { api('logout', {}).catch(() => {}); logout(); };
+$('#login').onsubmit = async e => {
+  e.preventDefault();
+  const r = await fetch('/api/login', { method: 'POST', headers: { 'Content-Type': 'application/json' }, body: JSON.stringify({ username: $('#u').value, password: $('#p').value }) });
+  const j = await r.json();
+  if (!r.ok) return $('#err').textContent = j.error;
+  tok = localStorage.tok = j.token; start();
+};
+function build(s) {
+  const g = $('#grid'); g.innerHTML = '<section id="alerts" class="card"><h2>Notifikasi</h2><ul id="al"></ul></section>';
+  for (const id in UI) {
+    const u = UI[id], d = s.devices[id], c = document.createElement('section');
+    c.className = 'card'; c.id = id;
+    c.innerHTML = `<h2>${d.name}<span class="b" data-o></span></h2>
+      <dl>${u.f.map(([k, l]) => `<dt>${l}</dt><dd data-k="${k}">-</dd>`).join('')}</dl>
+      <svg viewBox="0 0 200 40" preserveAspectRatio="none"><polyline fill="none" stroke="var(--ac)" stroke-width="2"/></svg>
+      <div class="row">${u.mode ? '<button data-m>Mode</button>' : ''}${u.c.map(([k, v, l]) => `<button data-c="${k}|${v}">${l}</button>`).join('')}</div>
+      <details><summary>Ambang batas</summary>${Object.entries(u.g).map(([k, l]) => `<label>${l}<input type="number" data-g="${k}" value="${d.cfg[k]}"></label>`).join('')}<button data-s>Simpan</button></details>`;
+    g.append(c);
+  }
+}
+$('#grid').onclick = async e => {
+  const b = e.target.closest('button'), card = e.target.closest('.card'); if (!b || !card.id) return;
+  const id = card.id;
+  if (b.dataset.c) { const [key, value] = b.dataset.c.split('|'); await api('command', { id, key, value }); }
+  if (b.dataset.m !== undefined) await api('command', { id, key: 'mode', value: b.textContent.includes('AUTO') ? 'MANUAL' : 'AUTO' });
+  if (b.dataset.s !== undefined) { const cfg = {}; card.querySelectorAll('[data-g]').forEach(i => cfg[i.dataset.g] = i.value); await api('config', { id, cfg }); }
+  refresh();
+};
+const fmt = v => v === true ? 'Ya' : v === false ? 'Tidak' : v;
+async function refresh() {
+  const s = await api('state');
+  if (!$('#alerts')) build(s);
+  for (const id in UI) {
+    const d = s.devices[id], c = $('#' + id), o = c.querySelector('[data-o]');
+    o.textContent = d.online ? 'online' : 'offline'; o.className = 'b ' + (d.online ? 'on' : 'off');
+    c.querySelectorAll('[data-k]').forEach(el => el.textContent = fmt(d.data[el.dataset.k]));
+    const m = c.querySelector('[data-m]'); if (m) m.textContent = 'Mode: ' + d.mode;
+    api('history/' + id).then(h => {
+      const v = h.map(x => x[UI[id].m]); if (v.length < 2) return;
+      const lo = Math.min(...v), hi = Math.max(...v) || 1, rg = hi - lo || 1;
+      c.querySelector('polyline').setAttribute('points', v.map((y, i) => `${i * 200 / (v.length - 1)},${38 - (y - lo) / rg * 36}`).join(' '));
+    });
+  }
+  const ul = $('#al'); ul.innerHTML = '';
+  if (!s.alerts.length) ul.innerHTML = '<li>Tidak ada notifikasi.</li>';
+  s.alerts.forEach(a => { const li = document.createElement('li'); li.className = a.level; li.textContent = new Date(a.t).toLocaleTimeString('id-ID') + ' - ' + a.msg; ul.append(li); });
+}
+function start() { $('#login').classList.add('hide'); $('#app').classList.remove('hide'); refresh(); timer = setInterval(refresh, 3000); }
+if (tok) start();
+</script></body></html>
