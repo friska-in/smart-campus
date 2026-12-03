@@ -122,6 +122,12 @@ td{padding:9px 10px;border-bottom:1px solid #edf3fd}
 .al{border-radius:12px;padding:12px 14px;background:#fffbeb;border-left:4px solid var(--warn);line-height:1.4}
 .al.bad{background:#fef2f2;border-color:var(--bad)}
 .al small{display:block;color:var(--mute);margin-top:2px}
+.al.read,.al.bad.read{background:#f4f7fc;border-color:#c9d6ec;color:var(--mute)}
+.al.new{box-shadow:0 3px 12px rgba(29,78,216,.12);font-weight:600}
+.al .nw{display:inline-block;background:var(--blue);color:#fff;font-size:10.5px;font-weight:700;padding:1px 8px;border-radius:99px;margin-right:8px;vertical-align:1px}
+.pw{position:relative}.pw input{padding-right:46px}
+.eye{position:absolute;right:6px;top:50%;transform:translateY(-50%);border:0;background:none;color:var(--mute);padding:7px;border-radius:8px;display:grid;place-items:center}
+.eye:hover{color:var(--blue);background:var(--sky)}
 .empty{text-align:center;color:var(--mute);padding:28px 8px}
 .empty .ic{width:48px;height:48px;border-radius:50%;background:#eaf8ef;color:var(--ok);display:grid;place-items:center;margin:0 auto 8px}
 
@@ -142,7 +148,7 @@ td{padding:9px 10px;border-bottom:1px solid #edf3fd}
     <form id="lf">
       <h2>Selamat datang</h2><p class="sub">Masuk untuk membuka dashboard.</p>
       <div class="field"><label for="u">Username</label><input id="u" autocomplete="username" required></div>
-      <div class="field"><label for="p">Password</label><input id="p" type="password" autocomplete="current-password" required></div>
+      <div class="field"><label for="p">Password</label><div class="pw"><input id="p" type="password" autocomplete="current-password" required><button type="button" class="eye" id="eye" aria-label="Tampilkan password"><svg class="i" viewBox="0 0 24 24"><path d="M2 12s3.6-7 10-7 10 7 10 7-3.6 7-10 7S2 12 2 12z"/><circle cx="12" cy="12" r="3"/></svg></button></div></div>
       <button class="btn full">Masuk</button><div id="lerr" role="alert"></div>
     </form>
   </div>
@@ -168,6 +174,8 @@ td{padding:9px 10px;border-bottom:1px solid #edf3fd}
 <script>
 const $=s=>document.querySelector(s),$$=s=>[...document.querySelectorAll(s)];
 const IC={
+ eye:'<path d="M2 12s3.6-7 10-7 10 7 10 7-3.6 7-10 7S2 12 2 12z"/><circle cx="12" cy="12" r="3"/>',
+ eyeoff:'<path d="M3 3l18 18M10.6 5.1A10 10 0 0 1 12 5c6.4 0 10 7 10 7a17 17 0 0 1-3.2 4M6.6 6.6A17 17 0 0 0 2 12s3.6 7 10 7c1.9 0 3.6-.5 5-1.3M9.9 9.9a3 3 0 0 0 4.2 4.2"/>',
  dasbor:'<rect x="3" y="3" width="7" height="9" rx="1.5"/><rect x="14" y="3" width="7" height="5" rx="1.5"/><rect x="14" y="12" width="7" height="9" rx="1.5"/><rect x="3" y="16" width="7" height="5" rx="1.5"/>',
  parking:'<rect x="4" y="3" width="16" height="18" rx="3"/><path d="M9.5 16.5V8h3.2a2.7 2.7 0 0 1 0 5.4H9.5"/>',
  trash:'<path d="M3 6h18M8 6V4h8v2M6 6l1 14h10l1-14M10 11v6M14 11v6"/>',
@@ -195,6 +203,7 @@ const DEV={
   cfg:[['fanOnC','Kipas hidup (°C)'],['fanOffC','Kipas mati (°C)'],['idleSec','Batas ruang kosong (detik)']]}};
 const MENU=[['dasbor','Dasbor','dasbor','Ringkasan kondisi seluruh subsistem kampus.'],['parking','Smart Parking','parking'],['trash','Smart Trash Bin','trash'],['irrigation','Smart Irrigation','irrigation'],['environment','Smart Environment','environment'],'-',
  ['riwayat','Riwayat Data','riwayat','Data sensor perangkat dalam bentuk grafik atau tabel.'],['notif','Notifikasi','notif','Peringatan kondisi tidak normal.'],['set','Pengaturan','set','Status perangkat dan akun.']];
+let seen=+(localStorage.getItem('nseen')||0),viewSeen=seen;
 let token=sessionStorage.getItem('tk'),user=sessionStorage.getItem('un')||'admin',page='dasbor',S=null,built=false,timer,ranges={},H=[];
 
 const api=(url,body)=>fetch(url,{method:body?'POST':'GET',headers:{'Content-Type':'application/json',Authorization:'Bearer '+token},body:body?JSON.stringify(body):undefined}).then(r=>{if(r.status===401){logout(true);throw 0}return r.json()});
@@ -205,6 +214,7 @@ function fmt(u,v,x){ if(u==='e')return OC[v]||v; if(u==='b')return v?'Terhalang'
 function show(){$('#login').classList.toggle('hide',!!token);$('#app').classList.toggle('hide',!token)}
 function logout(silent){if(!silent&&token)fetch('/api/logout',{method:'POST',headers:{Authorization:'Bearer '+token}});token=null;sessionStorage.removeItem('tk');clearInterval(timer);built=false;$('#pages').innerHTML='';show()}
 $('#out').onclick=()=>logout();
+$('#eye').onclick=()=>{const p=$('#p'),h=p.type==='password';p.type=h?'text':'password';$('#eye').innerHTML=svg(h?'eyeoff':'eye');$('#eye').setAttribute('aria-label',h?'Sembunyikan password':'Tampilkan password')};
 $('#lf').onsubmit=async e=>{e.preventDefault();$('#lerr').textContent='';
  const r=await fetch('/api/login',{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify({username:$('#u').value,password:$('#p').value})});
  const j=await r.json();if(!r.ok){$('#lerr').textContent=j.error||'Login gagal';return}
@@ -260,6 +270,8 @@ function build(){
  $('#csv').onclick=csv;
  $('#burger').onclick=()=>toggle(true);$('#shade').onclick=()=>toggle(false);
  built=true}
+function markSeen(){seen=Math.max(seen,0,...(S?S.alerts.map(a=>a.t):[]));try{localStorage.setItem('nseen',seen)}catch(e){}const nc=$('#ncnt');if(nc)nc.classList.add('hide')}
+function renderAlerts(){$('#al-mini').innerHTML=alerts(S.alerts.slice(0,4),page==='notif'?viewSeen:seen);$('#al-full').innerHTML=alerts(S.alerts,page==='notif'?viewSeen:seen)}
 function toggle(o){$('#sb').classList.toggle('open',o);$('#shade').classList.toggle('hide',!o)}
 
 function line(pts){
@@ -284,7 +296,7 @@ function csv(){if(!H.length)return;const cols=Object.keys(H[0]).filter(c=>c!=='t
  const rows=[['waktu',...cols].join(','),...H.map(r=>[new Date(r.t).toISOString(),...cols.map(c=>r[c])].join(','))];
  const a=document.createElement('a');a.href=URL.createObjectURL(new Blob([rows.join('\n')],{type:'text/csv'}));a.download=$('#h-dev').value+'-riwayat.csv';a.click()}
 
-function alerts(list){return list.length?list.map(a=>`<div class="al ${a.level==='bad'?'bad':''}">${a.msg}<small>${new Date(a.t).toLocaleString('id-ID')}</small></div>`).join('')
+function alerts(list,ref){return list.length?list.map(a=>`<div class="al ${a.level==='bad'?'bad':''} ${a.t>ref?'new':'read'}">${a.t>ref?'<span class="nw">Baru</span>':''}${a.msg}<small>${new Date(a.t).toLocaleString('id-ID')}</small></div>`).join('')
  :'<div class="empty"><div class="ic">'+svg('dasbor').replace(/<(rect).*<\/svg>/,'<path d="M5 12.5l4.5 4.5L19 7.5"/></svg>')+'</div>Semua normal. Belum ada peringatan.</div>'}
 async function poll(){
  S=await api('/api/state');if(!built)build();route();
@@ -303,8 +315,8 @@ async function poll(){
  }
  const n=S.alerts.length;
  $('#s-on').textContent=on+'/4';$('#s-park').textContent=S.devices.parking.data.vehicles;$('#s-temp').textContent=S.devices.environment.data.tempC+'°C';$('#s-al').textContent=n;
- const nc=$('#ncnt');nc.textContent=n;nc.classList.toggle('hide',!n);
- $('#al-mini').innerHTML=alerts(S.alerts.slice(0,4));$('#al-full').innerHTML=alerts(S.alerts);
+ if(page==='notif')markSeen();const un=S.alerts.filter(a=>a.t>seen).length,nc=$('#ncnt');nc.textContent=un;nc.classList.toggle('hide',!un);
+ renderAlerts();
  $('#dev-tb').innerHTML='<tr><th>Perangkat</th><th>Status</th><th>Update terakhir</th><th>Mode</th></tr>'+Object.values(S.devices).map(d=>`<tr><td>${d.name}</td><td><span class="tag ${d.online?'':'off'}">${d.online?'Online':'Offline'}</span></td><td>${ago(d.lastSeen)}</td><td>${d.mode?OC[d.mode]:'-'}</td></tr>`).join('');
  const e=$('#esp');e.textContent=on?`ESP32 Online (${on}/4)`:'ESP32 Offline';e.classList.toggle('off',!on);
  if(DEV[page])loadChart(page);
@@ -316,6 +328,8 @@ function route(){
  $$('[data-pg]').forEach(e=>e.classList.toggle('hide',e.id!=='pg-'+p));
  $$('nav a').forEach(a=>a.classList.toggle('on',a.dataset.p===p));
  toggle(false);
+ if(p==='notif'){if(changed)viewSeen=seen;markSeen()}
+ if(S)renderAlerts();
  if(changed){if(DEV[p])loadChart(p);if(p==='riwayat')loadHist()}
 }
 window.addEventListener('hashchange',()=>{if(built)route()});
